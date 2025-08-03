@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Reja Tizimi</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #f5f5f5; }
+    .plan-btn { margin: 5px; padding: 10px 20px; background: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    .plan-btn:hover { background: #45a049; }
+  </style>
+</head>
+<body>
+  <h1>Reja tanlang</h1>
+  <div id="plans">
+    <button class="plan-btn" onclick="selectPlan(3)">3 kun</button>
+    <button class="plan-btn" onclick="selectPlan(7)">7 kun</button>
+    <button class="plan-btn" onclick="selectPlan(15)">15 kun</button>
+    <button class="plan-btn" onclick="selectPlan(30)">30 kun</button>
+  </div>
+
+  <div id="calendar"></div>
+
+  <script>
+    function selectPlan(days) {
+      const calendar = document.getElementById('calendar');
+      calendar.innerHTML = `<h2>${days} kunlik reja</h2>`;
+      for (let i = 1; i <= days; i++) {
+        calendar.innerHTML += `<div style="margin:5px 0;">Kun ${i}: <input type="text" placeholder="Vazifa yozing"> <input type="checkbox"> Bajarildi</div>`;
+      }
+    }
+  </script>
+</body>
+</html>
